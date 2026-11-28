@@ -1,0 +1,11 @@
+{
+  "catalog_id": "Q3243",
+  "status": "PUBLIC_CANDIDATE_RUNNING",
+  "availability": "private_local",
+  "checked_mathematical_scope": "full_exact_catalog_question",
+  "priority": "unknown",
+  "analytic_proof": "reviewed",
+  "formalization": "FORMALIZATION_PARTIAL",
+  "reserved_version_doi": "10.5281/zenodo.24638411",
+  "publication_authorized": false
+}

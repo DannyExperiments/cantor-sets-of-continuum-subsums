@@ -1,0 +1,6 @@
+1 digits: 2 outputs, 2 representations per output
+2 digits: 4 outputs, 4 representations per output
+3 digits: 8 outputs, 8 representations per output
+4 digits: 16 outputs, 16 representations per output
+5 digits: 32 outputs, 32 representations per output
+6 digits: 64 outputs, 64 representations per output

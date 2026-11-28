@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\{0,1\}^{\mathbb N}}
+\newcommand{\cont}{\mathfrak c}
+\title{Cantor sets of subsums with continuum many representations}
+\date{29 November 2026}
+
+\begin{document}
+\begin{abstract}
+For an absolutely summable real sequence with infinite support, every point with continuum many binary subsum representations lies in arbitrarily small Cantor sets of such points. A perfect subset of the original fiber can be made constant on an infinite set of coordinates. Varying a sparse subsequence of those coordinates then gives a Cantor family of distinct outputs, each with continuum many representations. This answers the continuum-multiplicity question of G{\l}\k{a}b and Marchwicki.
+\end{abstract}
+\maketitle
+
+Let \(x=(x_n)_{n\ge 1}\) be an absolutely summable real sequence. For \(\varepsilon\in\C\) let \(S(\varepsilon)=\sum_{n\ge 1} \varepsilon_n x_n\), and for \(t\in\mathbb R\) let \(f(t)=|S^{-1}(\{t\})|\). Write \(\cont=2^{\aleph_0}\). G{\l}\k{a}b and Marchwicki ask whether the level \(f^{-1}(\cont)\), when nonempty, contains a Cantor set \cite[Problem~2.7]{gm}. Their setting uses strictly positive coefficients, with signed series reduced to that setting by a change of binary coordinates at negative terms. The catalog formulation Q3243 explicitly assumes a nonincreasing summable sequence of positive terms.
+
+\begin{theorem}
+Suppose \(x_n\ne 0\) for infinitely many \(n\). If \(f(t)=\cont\), then every open neighborhood of \(t\) contains a set homeomorphic to \(\C\) that contains \(t\) and lies in \(f^{-1}(\cont)\).
+\end{theorem}
+
+\begin{lemma}
+Let \(P\subseteq\C\) be a nonempty perfect set and \(I\subseteq\mathbb N\) be infinite. There is a nonempty perfect \(Q\subseteq P\) and an infinite set \(J_0\subseteq I\) such that every coordinate in \(J_0\) is constant on \(Q\).
+\end{lemma}
+
+\begin{proof}
+If a nonempty perfect subset of \(P\) has infinitely many constant coordinates in \(I\), choose it. Otherwise each nonempty perfect subset of \(P\) has only finitely many constant coordinates in \(I\). Starting with the cell \(P\), inductively refine a finite collection of pairwise disjoint nonempty perfect cells. At stage \(k\ge 0\), choose \(i_k\in I\) outside the previously used coordinates and the union of the finite sets of constant coordinates of the \(2^k\) current cells. The slice of each cell with \(\varepsilon_{i_k}=0\) is nonempty and relatively clopen, hence compact and perfect. In each slice choose two distinct points and restrict to two disjoint relatively clopen cylinder neighborhoods of those points with diameter at most \(2^{-(k+1)}\), for the usual product metric. These are the next cells.
+ 
+The intersection of the nested unions of the cells is a Cantor copy. Each infinite binary branch has a unique point by compactness and shrinking diameters. Each point belongs to a unique branch by disjointness, and the branch map is continuous by the same diameter bounds. This intersection gives \(Q\), with every coordinate in \(J_0=\{i_k:k\ge 0\}\) fixed at zero.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+The partial sums defining \(S\) converge uniformly, so \(S\) is continuous. Its fiber at \(t\) is compact and uncountable. Cantor--Bendixson gives a nonempty perfect subset \(P\) of the fiber. Fix a radius \(r>0\) such that \((t-r,t+r)\) lies in the given neighborhood, and choose \(N\) so that \(\sum_{n>N}|x_n|<r\). Apply the lemma with \(I=\{n>N:x_n\ne 0\}\). The resulting \(Q\) is a compact, perfect, zero-dimensional metrizable space and has cardinality \(\cont\).
+
+Since \(x_n\to 0\) and the coordinates in \(I\) have nonzero coefficients, the fixed set \(J_0\) contains an increasing sequence \(j_1,j_2,\ldots\) such that \(|x_{j_{k+1}}|\le |x_{j_k}|/4\). Write \(J=\{j_k:k\ge 1\}\) and let \(b_k\) be the constant bit of \(Q\) at \(j_k\). For \(d\in\C\), replace the bits of every point of \(Q\) at \(j_k\) by \(d_k\), leaving every other bit intact. This operation is injective on \(Q\), since distinct points of \(Q\) differ outside \(J\). The rewritten points all sum to
+\[
+   T(d)=t+\sum_{k\ge 1}(d_k-b_k)x_{j_k}.
+\]
+Thus \(f(T(d))=\cont\). The absolute tail bound gives \(|T(d)-t|<r\), and \(T(b)=t\).
+
+The map \(T\) is continuous by uniform absolute convergence. If \(d\) and \(e\) first differ at \(k\), the leading difference has magnitude \(|x_{j_k}|\). The remaining differences have total magnitude at most
+\[
+   \sum_{\ell>k}|x_{j_\ell}|\le \tfrac13|x_{j_k}|.
+\]
+Consequently \(T\) is injective. Compactness of its domain and the Hausdorff property of the real line imply that \(T\) is a homeomorphism onto its image. This image is the required Cantor subset.
+\end{proof}
+
+\section{Example and scope}
+For \(x_{2k-1}=x_{2k}=4^{-k}\), the sum \(t=\sum_{k\ge 1}4^{-k}=1/3\) has continuum many representations by choosing one coordinate in each pair. One can reserve both coordinates in all even-indexed pairs and initially choose the second coordinate in each such pair. Replacing the first coordinates of a tail of the even pairs produces Cantor families containing \(t\), while choices on the odd pairs continue to give continuum many representations of every output.
+
+With finite support and independent zero coordinates, the level can instead be finite. For example, \((1,0,0,\ldots)\) has continuum many representations of \(0\) and \(1\), and no other outputs. The separate countably infinite multiplicity clause in the survey restatement \cite[Problem~31]{survey} is outside the present theorem.
+
+The source of Problem~2.7 treats disjoint equal-sum blocks before posing the general question, and its Proposition~2.8 implies density for a nonempty continuum level. The proof here retains a perfect subset of any given continuum fiber while reserving a sparse subset of coordinates. The hypotheses apply regardless of whether a disjoint equal-sum block structure is available.
+
+\begin{thebibliography}{9}
+\bibitem{gm}
+S.~G{\l}\k{a}b and J.~Marchwicki,
+\emph{Cardinal functions of purely atomic measures},
+Results Math. \textbf{75} (2020), Article~141.
+\href{https://doi.org/10.1007/s00025-020-01260-x}{doi:10.1007/s00025-020-01260-x}.
+
+\bibitem{survey}
+S.~G{\l}\k{a}b and F.~Prus-Wi\'sniowski,
+\emph{Achievement sets -- current results and open problems},
+\href{https://arxiv.org/abs/2512.17285v1}{arXiv:2512.17285v1}.
+\end{thebibliography}
+\end{document}

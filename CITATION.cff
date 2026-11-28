@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the manuscript if you use this result."
+title: "Cantor sets of subsums with continuum many representations"
+authors:
+  - name: DannyExperiments
+type: software
+doi: 10.5281/zenodo.24638411
+keywords:
+  - achievement sets
+  - subsums
+  - cardinal functions
+  - Cantor spaces
+  - purely atomic measures
+  - continuum multiplicity

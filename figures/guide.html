@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantor fibers of a subsum map</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#f3f2fb;background:#101323;color-scheme:dark}
+body{max-width:960px;margin:36px auto;padding:0 20px}
+h1{font-size:clamp(1.6rem,4.5vw,2.7rem);margin-bottom:.25em}
+p{line-height:1.55;color:#cacfe5;max-width:75ch}
+canvas{width:100%;height:auto;background:#171d30;border-radius:12px;touch-action:none}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+button{border:1px solid #68708b;border-radius:6px;padding:7px 11px;background:#222b47;color:inherit}
+.teal{color:#84ead9}.gold{color:#ffc477}
+</style>
+<main>
+<h1>Cantor fibers of a subsum map</h1>
+<p>For two copies of each weight 4<sup>−k</sup>, choose one copy in each pair to obtain t = 1/3. In the even pairs, keep the second copy selected and vary the first. The choice of first or second copy in the odd pairs gives many representations of each resulting sum.</p>
+<div class="controls">
+<label for="angle">Rotate</label><input id="angle" type="range" min="-80" max="80" value="31">
+<label for="depth">Digits per choice</label><input id="depth" type="range" min="1" max="5" value="4"><output id="digits">4</output>
+<button id="reset" type="button">Reset view</button>
+</div>
+<canvas id="scene" width="960" height="515" role="img" aria-label="Rotatable 3D diagram with a column of different representations above each output sum"></canvas>
+<p class="gold">Gold points are distinct output sums t + Σ dₖ 16⁻ᵏ.</p>
+<p class="teal">Teal stacks show different odd-pair choices giving the same sum. The height is a representation coordinate, not part of the sum. The leftmost stack is the original fiber at t.</p>
+<p>The figure shows finite prefixes with later choices fixed. The proof supplies the infinite limits and works for arbitrary absolutely summable sequences of infinite support.</p>
+</main>
+<script>
+const angle = document.getElementById('angle');
+const depth = document.getElementById('depth');
+const digits = document.getElementById('digits');
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+function coordinate(code, levels, ratio) {
+  let weighted = 0;
+  let scale = 0;
+  for (let i = 0; i < levels; i++) {
+    const w = ratio ** (-i);
+    scale += w;
+    weighted += ((code >> i) & 1) * w;
+  }
+  return weighted / scale;
+}
+function render() {
+  const a = Number(angle.value) * Math.PI / 180;
+  const n = Number(depth.value);
+  digits.textContent = n;
+  const project = (x, y, z) => {
+    const u = (x - 0.5) * 390;
+    const v = z * 130;
+    const front = u * Math.sin(a) + v * Math.cos(a);
+    return [480 + u * Math.cos(a) - v * Math.sin(a),
+      355 - y * 237 + front * 0.34, front];
+  };
+  function line(p, q, color) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(p[0], p[1]);
+    ctx.lineTo(q[0], q[1]);
+    ctx.stroke();
+  }
+  function point(p, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], r, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const outline = [[0, 0, -0.4], [1, 0, -0.4], [1, 0, 1], [0, 0, 1]];
+  outline.forEach((p, i) => line(project(...p), project(...outline[(i + 1) % 4]), '#46506f'));
+  line(project(0, 0, 0), project(1, 0, 0), '#ffc477');
+  const clouds = [];
+  for (let d = 0; d < 2 ** n; d++) {
+    const x = coordinate(d, n, 16);
+    line(project(x, 0, 0), project(x, 0.95, 0.15), '#465878');
+    for (let q = 0; q < 2 ** n; q++) {
+      clouds.push(project(x, 0.12 + 0.82 * coordinate(q, n, 4), coordinate(q, n, 2) * 0.15));
+    }
+    point(project(x, 0, 0), d === 0 ? 8 : 4, '#ffc477');
+  }
+  clouds.sort((p, q) => p[2] - q[2]);
+  for (const p of clouds) point(p, 3.1, '#84ead9');
+  const t = project(0, 0, 0);
+  ctx.font = '20px system-ui';
+  ctx.fillStyle = '#ffc477';
+  ctx.fillText('t = 1/3', t[0] - 33, t[1] + 36);
+  ctx.fillStyle = '#84ead9';
+  ctx.fillText('Representations', 30, 40);
+  ctx.fillStyle = '#ffc477';
+  ctx.fillText('Output sums', 30, 480);
+}
+angle.addEventListener('input', render);
+depth.addEventListener('input', render);
+document.getElementById('reset').addEventListener('click', () => {
+  angle.value = 31;
+  depth.value = 4;
+  render();
+});
+render();
+</script>
