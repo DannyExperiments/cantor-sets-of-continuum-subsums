@@ -12,3 +12,6 @@ keywords:
   - Cantor spaces
   - purely atomic measures
   - continuum multiplicity
+repository-code: "https://github.com/DannyExperiments/cantor-sets-of-continuum-subsums"
+version: "1.0.0"
+date-released: 2026-11-29
